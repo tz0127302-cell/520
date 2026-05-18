@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>520 · 我爱你</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Georgia', 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #1a0a0e 0%, #2d1219 30%, #4a1a2a 60%, #1a0a0e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        /* ========== Floating Hearts Background ========== */
+        #hearts-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-particle {
+            position: absolute;
+            bottom: -60px;
+            font-size: 20px;
+            color: rgba(255, 80, 120, 0.4);
+            animation: float-up linear infinite;
+            user-select: none;
+        }
+
+        @keyframes float-up {
+            0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.5; }
+            50%  { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(720deg) scale(0.3); opacity: 0; }
+        }
+
+        /* ========== Click Hearts ========== */
+        .click-heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 28px;
+            z-index: 999;
+            animation: click-heart-fly 1.2s ease-out forwards;
+        }
+
+        @keyframes click-heart-fly {
+            0%   { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-180px) scale(1.6); }
+        }
+
+        /* ========== Main Container ========== */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        /* ========== Hero ========== */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+
+        .hero .big-number {
+            font-size: 120px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff6b8a, #ff2d55, #ff6b8a);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease-in-out infinite;
+            line-height: 1.1;
+            letter-spacing: 12px;
+            text-shadow: none;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50%      { background-position: 100% 50%; }
+        }
+
+        .hero .subtitle {
+            font-size: 22px;
+            color: rgba(255, 200, 210, 0.85);
+            margin-top: 12px;
+            letter-spacing: 6px;
+            font-weight: 300;
+        }
+
+        .hero .subtitle em {
+            font-style: normal;
+            color: #ff6b8a;
+        }
+
+        .hero .date-badge {
+            display: inline-block;
+            margin-top: 24px;
+            padding: 8px 28px;
+            border: 1px solid rgba(255, 107, 138, 0.4);
+            border-radius: 30px;
+            font-size: 14px;
+            color: rgba(255, 200, 210, 0.7);
+            letter-spacing: 2px;
+            background: rgba(255, 107, 138, 0.08);
+            backdrop-filter: blur(4px);
+        }
+
+        /* ========== Timer ========== */
+        .timer-section {
+            text-align: center;
+            padding: 30px 0 20px;
+        }
+
+        .timer-label {
+            font-size: 14px;
+            color: rgba(255, 200, 210, 0.5);
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+        .timer-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .timer-unit {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 107, 138, 0.12);
+            border-radius: 14px;
+            min-width: 80px;
+            padding: 14px 10px;
+            backdrop-filter: blur(4px);
+        }
+
+        .timer-unit .num {
+            font-size: 36px;
+            font-weight: bold;
+            color: #ff8da1;
+            letter-spacing: 2px;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .timer-unit .unit {
+            font-size: 12px;
+            color: rgba(255, 200, 210, 0.4);
+            letter-spacing: 2px;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .timer-divider {
+            color: rgba(255, 107, 138, 0.25);
+            font-size: 28px;
+            align-self: center;
+            padding-bottom: 6px;
+        }
+
+        .timer-date {
+            margin-top: 14px;
+            font-size: 13px;
+            color: rgba(255, 200, 210, 0.35);
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+            .timer-grid { gap: 10px; }
+            .timer-unit { min-width: 64px; padding: 10px 8px; }
+            .timer-unit .num { font-size: 26px; }
+            .timer-divider { font-size: 20px; }
+        }
+
+        /* ========== Section Title ========== */
+        .section-title {
+            text-align: center;
+            font-size: 26px;
+            letter-spacing: 4px;
+            margin: 60px 0 32px;
+            color: #ff8da1;
+            font-weight: normal;
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: ' ♡ ';
+            opacity: 0.5;
+        }
+
+        /* ========== Love Letter ========== */
+        .love-letter {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 107, 138, 0.15);
+            border-radius: 16px;
+            padding: 40px 36px;
+            line-height: 2;
+            font-size: 17px;
+            color: rgba(255, 220, 225, 0.9);
+            backdrop-filter: blur(8px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-letter::before {
+            content: '💌';
+            position: absolute;
+            top: 16px;
+            right: 24px;
+            font-size: 32px;
+            opacity: 0.3;
+        }
+
+        .love-letter p {
+            margin-bottom: 18px;
+            text-indent: 2em;
+        }
+
+        .love-letter p:last-child {
+            margin-bottom: 0;
+        }
+
+        .love-letter .signature {
+            text-indent: 0;
+            text-align: right;
+            margin-top: 24px;
+            color: #ff8da1;
+            font-style: italic;
+        }
+
+        /* ========== Slideshow Gallery ========== */
+        .photo-section {
+            margin-bottom: 36px;
+        }
+
+        .photo-section-title {
+            font-size: 18px;
+            letter-spacing: 3px;
+            color: #ff8da1;
+            font-weight: normal;
+            margin-bottom: 14px;
+            padding-left: 4px;
+        }
+
+        .slideshow-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+            border-radius: 14px;
+            overflow: hidden;
+            background: rgba(0,0,0,0.25);
+            border: 1px solid rgba(255, 107, 138, 0.12);
+            aspect-ratio: 4/3;
+        }
+
+        .slideshow-wrapper .slide-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0;
+            transition: opacity 0.8s ease, transform 1.2s ease;
+            transform: scale(1.05);
+        }
+
+        .slideshow-wrapper .slide-img.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .slideshow-wrapper .slide-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px 20px 16px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-align: center;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .slideshow-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b8a, #ff2d55);
+            z-index: 3;
+            border-radius: 0 2px 0 0;
+            transition: width 0.1s linear;
+            width: 0%;
+        }
+
+        .slideshow-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 4;
+            background: rgba(0,0,0,0.25);
+            border: none;
+            color: rgba(255,255,255,0.6);
+            font-size: 22px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            opacity: 0;
+        }
+
+        .slideshow-wrapper:hover .slideshow-btn {
+            opacity: 1;
+        }
+
+        .slideshow-btn:hover {
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+        }
+
+        .slideshow-btn.prev { left: 10px; }
+        .slideshow-btn.next { right: 10px; }
+
+        .slideshow-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding: 0 4px;
+        }
+
+        .slideshow-dots {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .slideshow-dots .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 107, 138, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            padding: 0;
+        }
+
+        .slideshow-dots .dot.active {
+            background: #ff6b8a;
+            width: 16px;
+            border-radius: 4px;
+        }
+
+        .slideshow-dots .dot:hover {
+            background: rgba(255, 107, 138, 0.5);
+        }
+
+        .slideshow-count {
+            font-size: 12px;
+            color: rgba(255, 200, 210, 0.35);
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 600px) {
+            .slideshow-wrapper { max-width: 100%; }
+            .slideshow-btn { width: 30px; height: 30px; font-size: 16px; opacity: 1; background: rgba(0,0,0,0.35); }
+            .slideshow-btn.prev { left: 6px; }
+            .slideshow-btn.next { right: 6px; }
+            .slideshow-dots .dot { width: 5px; height: 5px; }
+            .slideshow-dots .dot.active { width: 12px; }
+        }
+
+        /* ========== Reasons / Facts ========== */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 107, 138, 0.12);
+            border-radius: 14px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: transform 0.3s ease, background 0.3s ease;
+            cursor: default;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 107, 138, 0.10);
+        }
+
+        .reason-card .icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .reason-card .text {
+            font-size: 15px;
+            color: rgba(255, 220, 225, 0.85);
+            line-height: 1.6;
+        }
+
+        /* ========== Confession Button ========== */
+        .confession-wrapper {
+            text-align: center;
+            margin: 60px 0 40px;
+        }
+
+        .btn-confess {
+            display: inline-block;
+            padding: 18px 56px;
+            font-size: 20px;
+            letter-spacing: 4px;
+            color: #fff;
+            background: linear-gradient(135deg, #ff2d55, #ff6b8a);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+            animation: btn-breathe 1.8s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(255, 45, 85, 0.3);
+        }
+
+        @keyframes btn-breathe {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(255, 45, 85, 0.25);
+            }
+            50% {
+                transform: scale(1.06);
+                box-shadow: 0 0 50px rgba(255, 45, 85, 0.55);
+            }
+        }
+
+        .btn-confess::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 52px;
+            background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.25) 50%, transparent 60%);
+            background-size: 200% 200%;
+            animation: btn-shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes btn-shimmer {
+            0%, 100% { background-position: 100% 100%; }
+            50%      { background-position: 0% 0%; }
+        }
+
+        .btn-confess:hover {
+            animation: none;
+            transform: scale(1.08);
+            box-shadow: 0 8px 50px rgba(255, 45, 85, 0.6);
+        }
+
+        .btn-confess:active {
+            transform: scale(0.97);
+        }
+
+        /* ========== Modal ========== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-box {
+            background: linear-gradient(135deg, #2d1219, #4a1a2a);
+            border: 1px solid rgba(255, 107, 138, 0.2);
+            border-radius: 20px;
+            padding: 40px 36px 32px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            animation: modal-in 0.4s ease;
+            position: relative;
+        }
+
+        @keyframes modal-in {
+            0%   { opacity: 0; transform: scale(0.85) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-box .big-heart {
+            font-size: 60px;
+            display: block;
+            margin-bottom: 12px;
+            animation: heart-beat 1s ease-in-out infinite;
+        }
+
+        @keyframes heart-beat {
+            0%, 100% { transform: scale(1); }
+            15%      { transform: scale(1.2); }
+            30%      { transform: scale(1); }
+            45%      { transform: scale(1.15); }
+            60%      { transform: scale(1); }
+        }
+
+        .modal-box h2 {
+            font-size: 24px;
+            color: #ff8da1;
+            letter-spacing: 3px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .modal-box p {
+            color: rgba(255, 220, 225, 0.8);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .modal-box .btn-close {
+            padding: 10px 36px;
+            border: 1px solid rgba(255, 107, 138, 0.3);
+            border-radius: 30px;
+            background: transparent;
+            color: #ff8da1;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .modal-box .btn-close:hover {
+            background: rgba(255, 107, 138, 0.15);
+            border-color: #ff6b8a;
+        }
+
+        /* ========== Music Control ========== */
+        .music-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 500;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 107, 138, 0.25);
+            background: rgba(26, 10, 14, 0.7);
+            backdrop-filter: blur(8px);
+            color: #ff8da1;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .music-btn:hover {
+            background: rgba(255, 107, 138, 0.15);
+            border-color: rgba(255, 107, 138, 0.5);
+            transform: scale(1.08);
+        }
+
+        .music-btn.playing {
+            border-color: rgba(255, 107, 138, 0.5);
+            box-shadow: 0 4px 24px rgba(255, 45, 85, 0.25);
+            animation: music-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes music-pulse {
+            0%, 100% { box-shadow: 0 4px 24px rgba(255, 45, 85, 0.25); }
+            50%      { box-shadow: 0 4px 32px rgba(255, 45, 85, 0.45); }
+        }
+
+        .music-btn .note-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .music-btn.playing .note-icon {
+            animation: note-dance 1.2s ease-in-out infinite;
+        }
+
+        @keyframes note-dance {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25%      { transform: translateY(-3px) rotate(-8deg); }
+            75%      { transform: translateY(-2px) rotate(8deg); }
+        }
+
+        @media (max-width: 600px) {
+            .music-btn { bottom: 16px; right: 16px; width: 42px; height: 42px; font-size: 17px; }
+        }
+
+        /* ========== Footer ========== */
+        .footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            border-top: 1px solid rgba(255, 107, 138, 0.08);
+            color: rgba(255, 200, 210, 0.25);
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 600px) {
+            .hero .big-number { font-size: 72px; }
+            .hero .subtitle  { font-size: 17px; letter-spacing: 3px; }
+            .love-letter { padding: 28px 20px; font-size: 15px; }
+            .reasons-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 21px; }
+            .btn-confess { padding: 15px 36px; font-size: 17px; }
+            .modal-box { padding: 30px 24px; }
+            .container { padding: 20px 14px 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== Floating Hearts Background ===== -->
+    <div id="hearts-bg" aria-hidden="true"></div>
+
+    <!-- ===== Click Hearts container ===== -->
+    <div id="click-hearts" aria-hidden="true"></div>
+
+    <!-- ===== Main ===== -->
+    <div class="container">
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="big-number">520</div>
+            <p class="subtitle">给最爱的 <em>你</em></p>
+            <span class="date-badge">❤ 2026 年 5 月 20 日 ❤</span>
+        </section>
+
+        <!-- Timer -->
+        <section class="timer-section">
+            <p class="timer-label">❤ 我们在一起已经 ❤</p>
+            <div class="timer-grid">
+                <div class="timer-unit">
+                    <span class="num" id="timerYears">0</span>
+                    <span class="unit">年</span>
+                </div>
+                <span class="timer-divider">:</span>
+                <div class="timer-unit">
+                    <span class="num" id="timerMonths">0</span>
+                    <span class="unit">个月</span>
+                </div>
+                <span class="timer-divider">:</span>
+                <div class="timer-unit">
+                    <span class="num" id="timerDays">0</span>
+                    <span class="unit">天</span>
+                </div>
+                <span class="timer-divider">:</span>
+                <div class="timer-unit">
+                    <span class="num" id="timerHours">00</span>
+                    <span class="unit">时</span>
+                </div>
+                <span class="timer-divider">:</span>
+                <div class="timer-unit">
+                    <span class="num" id="timerMins">00</span>
+                    <span class="unit">分</span>
+                </div>
+                <span class="timer-divider">:</span>
+                <div class="timer-unit">
+                    <span class="num" id="timerSecs">00</span>
+                    <span class="unit">秒</span>
+                </div>
+            </div>
+            <p class="timer-date">从 2024 年 2 月 5 日开始</p>
+        </section>
+
+        <!-- Love Letter -->
+        <h2 class="section-title">写给你的话</h2>
+        <div class="love-letter">
+            <p>小蕾：</p>
+            <p>遇见你之前，我从未想过，原来世界上真的会有一个人，让我觉得每一天都在发光。你笑起来的时候，时间变慢了，心跳变快了，整个世界都变成了温柔的粉色。</p>
+            <p>和你在一起的每一天，都像是一首写不完的诗。你的一言一语、一颦一笑，都汇集成了我生命里最美的风景。我们一起走过的路、一起吹过的晚风、一起看过的星空，我都想一一珍藏。</p>
+            <p>520，不只是今天，而是我想对你说的每一天。</p>
+            <p class="signature">—— 最爱你的zt 💕</p>
+        </div>
+
+        <!-- Photo Gallery - Slideshow -->
+        <h2 class="section-title">我们的回忆</h2>
+
+        <div class="photo-section">
+            <div class="photo-section-title">🌸 初见</div>
+            <div class="slideshow-wrapper" data-slideshow="0">
+                <div class="slideshow-btn prev" data-slide-prev>‹</div>
+                <div class="slideshow-btn next" data-slide-next>›</div>
+                <div class="slideshow-progress" data-slide-progress></div>
+                <div class="slide-label" data-slide-label></div>
+            </div>
+            <div class="slideshow-bottom">
+                <div class="slideshow-dots" data-slide-dots></div>
+                <span class="slideshow-count" data-slide-count></span>
+            </div>
+        </div>
+
+        <div class="photo-section">
+            <div class="photo-section-title">☕ 约会</div>
+            <div class="slideshow-wrapper" data-slideshow="1">
+                <div class="slideshow-btn prev" data-slide-prev>‹</div>
+                <div class="slideshow-btn next" data-slide-next>›</div>
+                <div class="slideshow-progress" data-slide-progress></div>
+                <div class="slide-label" data-slide-label></div>
+            </div>
+            <div class="slideshow-bottom">
+                <div class="slideshow-dots" data-slide-dots></div>
+                <span class="slideshow-count" data-slide-count></span>
+            </div>
+        </div>
+
+        <div class="photo-section">
+            <div class="photo-section-title">✈️ 旅行</div>
+            <div class="slideshow-wrapper" data-slideshow="2">
+                <div class="slideshow-btn prev" data-slide-prev>‹</div>
+                <div class="slideshow-btn next" data-slide-next>›</div>
+                <div class="slideshow-progress" data-slide-progress></div>
+                <div class="slide-label" data-slide-label></div>
+            </div>
+            <div class="slideshow-bottom">
+                <div class="slideshow-dots" data-slide-dots></div>
+                <span class="slideshow-count" data-slide-count></span>
+            </div>
+        </div>
+
+        <div class="photo-section">
+            <div class="photo-section-title">💑 我们</div>
+            <div class="slideshow-wrapper" data-slideshow="3">
+                <div class="slideshow-btn prev" data-slide-prev>‹</div>
+                <div class="slideshow-btn next" data-slide-next>›</div>
+                <div class="slideshow-progress" data-slide-progress></div>
+                <div class="slide-label" data-slide-label></div>
+            </div>
+            <div class="slideshow-bottom">
+                <div class="slideshow-dots" data-slide-dots></div>
+                <span class="slideshow-count" data-slide-count></span>
+            </div>
+        </div>
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);z-index:2000;align-items:center;justify-content:center;padding:30px;cursor:pointer;">
+            <img src="" alt="放大查看" style="max-width:90vw;max-height:85vh;border-radius:12px;object-fit:contain;">
+        </div>
+
+        <!-- Reasons -->
+        <h2 class="section-title">爱你的理由</h2>
+        <div class="reasons-grid">
+            <div class="reason-card">
+                <span class="icon">😊</span>
+                <div class="text">你的笑容是世界最美的风景</div>
+            </div>
+            <div class="reason-card">
+                <span class="icon">🤗</span>
+                <div class="text">和你在一起时最安心踏实</div>
+            </div>
+            <div class="reason-card">
+                <span class="icon">🌟</span>
+                <div class="text">你让平凡的日子闪闪发光</div>
+            </div>
+            <div class="reason-card">
+                <span class="icon">💪</span>
+                <div class="text">想要成为你永远的依靠</div>
+            </div>
+        </div>
+
+        <!-- Confession Button -->
+        <div class="confession-wrapper">
+            <button class="btn-confess" id="btnConfess">❤ 我爱你 ❤</button>
+        </div>
+
+        <div class="footer">
+            是你让 520 有了意义 · 2026
+        </div>
+    </div>
+
+    <!-- ===== Music Control ===== -->
+    <audio id="bgm" src="和你-余佳运.mp3" loop preload="auto"></audio>
+    <button class="music-btn" id="musicBtn" title="播放/暂停背景音乐">
+        <span class="note-icon">🎵</span>
+    </button>
+
+    <!-- ===== Entry Popup ===== -->
+    <div class="modal-overlay" id="entryPopup">
+        <div class="modal-box" style="max-width:420px;">
+            <span class="big-heart" style="font-size:50px;">💕</span>
+            <h2>欢迎来到</h2>
+            <p style="font-size:28px;letter-spacing:6px;color:#ff8da1;margin:6px 0 4px;">520</p>
+            <p style="font-size:14px;color:rgba(255,200,210,0.5);margin-bottom:20px;">
+                这是一个为你准备的惊喜 💝
+            </p>
+            <button class="btn-close" id="btnEnterSite">开始 →</button>
+        </div>
+    </div>
+
+    <!-- ===== Confession Modal ===== -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-box">
+            <span class="big-heart">❤️</span>
+            <h2>我爱你</h2>
+            <p>
+                从今往后，<br>
+                三餐四季，冷暖有你。<br>
+                我们要永远在一起，好吗？
+            </p>
+            <button class="btn-close" id="btnCloseModal">当然愿意 💕</button>
+        </div>
+    </div>
+
+    <script>
+        // ========== Floating Hearts ==========
+        (function() {
+            const container = document.getElementById('hearts-bg');
+            const symbols = ['♥', '♡', '❤', '💕', '💗', '🌸', '✨'];
+            for (let i = 0; i < 35; i++) {
+                const el = document.createElement('span');
+                el.className = 'heart-particle';
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left  = Math.random() * 100 + '%';
+                el.style.fontSize = (14 + Math.random() * 24) + 'px';
+                el.style.animationDuration = (10 + Math.random() * 20) + 's';
+                el.style.animationDelay = (Math.random() * 25) + 's';
+                container.appendChild(el);
+            }
+        })();
+
+        // ========== Entry Popup ==========
+        document.getElementById('entryPopup').classList.add('active');
+
+        // ========== Click Hearts ==========
+        document.addEventListener('click', function(e) {
+            const el = document.createElement('span');
+            el.className = 'click-heart';
+            el.textContent = ['❤','💕','💗','♥','💖'][Math.floor(Math.random()*5)];
+            el.style.left = (e.clientX - 14) + 'px';
+            el.style.top  = (e.clientY - 14) + 'px';
+            document.getElementById('click-hearts').appendChild(el);
+            setTimeout(() => el.remove(), 1300);
+        });
+
+        // ========== Relationship Timer ==========
+        (function() {
+            const start = new Date(2024, 1, 5); // Feb 5, 2024 (month is 0-indexed)
+            const elYears  = document.getElementById('timerYears');
+            const elMonths = document.getElementById('timerMonths');
+            const elDays   = document.getElementById('timerDays');
+            const elHours  = document.getElementById('timerHours');
+            const elMins   = document.getElementById('timerMins');
+            const elSecs   = document.getElementById('timerSecs');
+
+            function pad(n) { return String(n).padStart(2, '0'); }
+
+            function update() {
+                const now = new Date();
+
+                // Total seconds difference
+                let diffSec = Math.floor((now - start) / 1000);
+                if (diffSec < 0) diffSec = 0;
+
+                const years  = Math.floor(diffSec / (365.25 * 86400));
+                let remain   = diffSec - years * 365.25 * 86400;
+                const months = Math.floor(remain / (30.4375 * 86400));
+                remain       = remain - months * 30.4375 * 86400;
+                const days   = Math.floor(remain / 86400);
+                remain       = remain - days * 86400;
+                const hours  = Math.floor(remain / 3600);
+                remain       = remain - hours * 3600;
+                const mins   = Math.floor(remain / 60);
+                const secs   = remain % 60;
+
+                elYears.textContent  = years;
+                elMonths.textContent = months;
+                elDays.textContent   = days;
+                elHours.textContent  = pad(hours);
+                elMins.textContent   = pad(mins);
+                elSecs.textContent   = pad(secs);
+            }
+
+            update();
+            setInterval(update, 1000);
+        })();
+
+        // ========== Modal ==========
+        const modal = document.getElementById('modal');
+        document.getElementById('btnConfess').addEventListener('click', function(e) {
+            modal.classList.add('active');
+            // spawn burst of hearts
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const fake = new MouseEvent('click', {
+                        clientX: window.innerWidth / 2 + (Math.random() - 0.5) * 300,
+                        clientY: window.innerHeight / 2 + (Math.random() - 0.5) * 200,
+                    });
+                    document.dispatchEvent(fake);
+                }, i * 60);
+            }
+        });
+
+        document.getElementById('btnCloseModal').addEventListener('click', function() {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) modal.classList.remove('active');
+        });
+
+        // ========== Slideshow ==========
+        (function() {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = lightbox.querySelector('img');
+
+            const allPhotos = [
+                // 0 - 初见
+                [
+                    { src: "初见/IMG_20240216_134817.jpg", label: "🌸 初见" },
+                    { src: "初见/IMG_20240219_145541.jpg", label: "🌸 初见" },
+                    { src: "初见/IMG_20240818_082904.jpg", label: "🌸 初见" },
+                    { src: "初见/mmexport1707993234949.jpg", label: "🌸 初见" },
+                    { src: "初见/mmexport1708170989807.jpg", label: "🌸 初见" },
+                    { src: "初见/mmexport1708795383588.jpg", label: "🌸 初见" },
+                ],
+                // 1 - 约会
+                [
+                    { src: "约会/IMG_20250126_141924.jpg", label: "☕ 约会" },
+                    { src: "约会/IMG_20250131_170052.jpg", label: "☕ 约会" },
+                    { src: "约会/IMG_20250205_182642.jpg", label: "☕ 约会" },
+                    { src: "约会/IMG_20250205_213007.jpg", label: "☕ 约会" },
+                    { src: "约会/IMG_20250228_154643.jpg", label: "☕ 约会" },
+                    { src: "约会/IMG_20260221_144126.jpg", label: "☕ 约会" },
+                    { src: "约会/mmexport1740652073715.jpg", label: "☕ 约会" },
+                    { src: "约会/mmexport1767797647677.jpg", label: "☕ 约会" },
+                    { src: "约会/mmexport1767797649220.jpg", label: "☕ 约会" },
+                ],
+                // 2 - 旅行
+                [
+                    { src: "旅行/南昌/IMG_20240428_180942.jpg", label: "✈️ 南昌" },
+                    { src: "旅行/南昌/IMG_20240429_111424.jpg", label: "✈️ 南昌" },
+                    { src: "旅行/南昌/IMG_20240501_224913.jpg", label: "✈️ 南昌" },
+                    { src: "旅行/南昌/IMG_20240502_194049.jpg", label: "✈️ 南昌" },
+                    { src: "旅行/南昌/IMG_20240502_195643.jpg", label: "✈️ 南昌" },
+                    { src: "旅行/南昌/IMG_20240503_162614.jpg", label: "✈️ 南昌" },
+                    { src: "旅行/南昌/IMG_20240503_162809.jpg", label: "✈️ 南昌" },
+                    { src: "旅行/南昌/IMG_20240503_202935.jpg", label: "✈️ 南昌" },
+                    { src: "旅行/南昌/IMG_20240505_153925.jpg", label: "✈️ 南昌" },
+                    { src: "旅行/南昌/IMG_20240505_161102.jpg", label: "✈️ 南昌" },
+                    { src: "旅行/景德镇/IMG_20240429_190234.jpg", label: "✈️ 景德镇" },
+                    { src: "旅行/景德镇/IMG_20240429_190239.jpg", label: "✈️ 景德镇" },
+                    { src: "旅行/景德镇/IMG_20240429_203025.jpg", label: "✈️ 景德镇" },
+                    { src: "旅行/景德镇/IMG_20240430_140105.jpg", label: "✈️ 景德镇" },
+                    { src: "旅行/景德镇/IMG_20240430_141402.jpg", label: "✈️ 景德镇" },
+                    { src: "旅行/景德镇/IMG_20240501_100846.jpg", label: "✈️ 景德镇" },
+                    { src: "旅行/贵阳/IMG_20250109_174419.jpg", label: "✈️ 贵阳" },
+                    { src: "旅行/贵阳/IMG_20250109_174434.jpg", label: "✈️ 贵阳" },
+                    { src: "旅行/贵阳/IMG_20250109_213119.jpg", label: "✈️ 贵阳" },
+                    { src: "旅行/贵阳/IMG_20250109_224105.jpg", label: "✈️ 贵阳" },
+                    { src: "旅行/贵阳/IMG_20251231_204127.jpg", label: "✈️ 贵阳" },
+                    { src: "旅行/安顺/IMG_20260101_230755.jpg", label: "✈️ 安顺" },
+                    { src: "旅行/安顺/IMG_20260103_170457.jpg", label: "✈️ 安顺" },
+                    { src: "旅行/安顺/IMG_20260103_183505.jpg", label: "✈️ 安顺" },
+                    { src: "旅行/安顺/IMG_20260103_190424.jpg", label: "✈️ 安顺" },
+                    { src: "旅行/安顺/IMG_20260103_190434.jpg", label: "✈️ 安顺" },
+                    { src: "旅行/安顺/IMG_20260104_125921.jpg", label: "✈️ 安顺" },
+                    { src: "旅行/安顺/IMG_20260104_141744.jpg", label: "✈️ 安顺" },
+                    { src: "旅行/安顺/IMG_20260104_154215.jpg", label: "✈️ 安顺" },
+                    { src: "旅行/安顺/IMG_20260104_155411.jpg", label: "✈️ 安顺" },
+                    { src: "旅行/安顺/IMG_20260104_155517.jpg", label: "✈️ 安顺" },
+                ],
+                // 3 - 我们
+                [
+                    { src: "我们/IMG_20240428_180944.jpg", label: "💑 我们" },
+                    { src: "我们/IMG_20250205_200044.jpg", label: "💑 我们" },
+                    { src: "我们/IMG_20250205_213007.jpg", label: "💑 我们" },
+                    { src: "我们/IMG_20250217_162554.jpg", label: "💑 我们" },
+                    { src: "我们/IMG_20260104_152944.jpg", label: "💑 我们" },
+                    { src: "我们/IMG_20260104_153221.jpg", label: "💑 我们" },
+                    { src: "我们/IMG_20260104_162128.jpg", label: "💑 我们" },
+                    { src: "我们/IMG_20260210_132921.jpg", label: "💑 我们" },
+                    { src: "我们/IMG_20260221_123429.jpg", label: "💑 我们" },
+                    { src: "我们/Screenshot_2024-02-25-00-47-32-315_com.tencent.mm.jpg", label: "💑 我们" },
+                    { src: "我们/Screenshot_2024-11-09-20-55-53-367_com.ss.android.ugc.aweme.jpg", label: "💑 我们" },
+                    { src: "我们/Screenshot_20250325_234850.jpg", label: "💑 我们" },
+                    { src: "我们/Screenshot_20250527_184114.jpg", label: "💑 我们" },
+                    { src: "我们/Screenshot_20260417_214448.jpg", label: "💑 我们" },
+                    { src: "我们/mmexport1750141727065.jpg", label: "💑 我们" },
+                ],
+            ];
+
+            // Preload all images
+            allPhotos.forEach(group => group.forEach(p => { const img = new Image(); img.src = p.src; }));
+
+            // Lightbox close
+            lightbox.addEventListener('click', function() { this.style.display = 'none'; });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') lightbox.style.display = 'none';
+            });
+
+            // Create slideshow instances
+            document.querySelectorAll('.slideshow-wrapper').forEach(wrapper => {
+                const idx = parseInt(wrapper.dataset.slideshow);
+                const photos = allPhotos[idx];
+                const labelEl = wrapper.querySelector('[data-slide-label]');
+                const dotsEl  = wrapper.parentElement.querySelector('[data-slide-dots]');
+                const countEl = wrapper.parentElement.querySelector('[data-slide-count]');
+                const prevBtn = wrapper.querySelector('[data-slide-prev]');
+                const nextBtn = wrapper.querySelector('[data-slide-next]');
+                const progressEl = wrapper.querySelector('[data-slide-progress]');
+
+                let current = 0;
+                let timer = null;
+                const INTERVAL = 1000;
+                const PROGRESS_TICK = 30;
+
+                function render() {
+                    wrapper.querySelectorAll('.slide-img').forEach(el => el.remove());
+                    const img = document.createElement('img');
+                    img.className = 'slide-img active';
+                    img.src = photos[current].src;
+                    img.alt = photos[current].label;
+                    wrapper.insertBefore(img, wrapper.firstChild);
+                    labelEl.textContent = photos[current].label;
+
+                    dotsEl.innerHTML = '';
+                    photos.forEach((p, i) => {
+                        const dot = document.createElement('button');
+                        dot.className = 'dot' + (i === current ? ' active' : '');
+                        dot.addEventListener('click', () => goTo(i));
+                        dotsEl.appendChild(dot);
+                    });
+                    countEl.textContent = (current + 1) + ' / ' + photos.length;
+
+                    img.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        lightboxImg.src = this.src;
+                        lightbox.style.display = 'flex';
+                    });
+                }
+
+                function goTo(index) {
+                    current = index;
+                    const oldImgs = wrapper.querySelectorAll('.slide-img');
+                    oldImgs.forEach(el => el.classList.remove('active'));
+                    const img = document.createElement('img');
+                    img.className = 'slide-img';
+                    img.src = photos[current].src;
+                    img.alt = photos[current].label;
+                    wrapper.insertBefore(img, wrapper.firstChild);
+                    labelEl.textContent = photos[current].label;
+                    requestAnimationFrame(() => img.classList.add('active'));
+                    setTimeout(() => oldImgs.forEach(el => el.remove()), 800);
+                    dotsEl.querySelectorAll('.dot').forEach((dot, i) => dot.classList.toggle('active', i === current));
+                    countEl.textContent = (current + 1) + ' / ' + photos.length;
+                    img.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        lightboxImg.src = this.src;
+                        lightbox.style.display = 'flex';
+                    });
+                    resetTimer();
+                }
+
+                function next() { goTo((current + 1) % photos.length); }
+                function prev() { goTo((current - 1 + photos.length) % photos.length); }
+
+                function resetTimer() {
+                    if (timer) clearInterval(timer);
+                    progressEl.style.width = '0%';
+                    let progress = 0;
+                    const step = (PROGRESS_TICK / INTERVAL) * 100;
+                    timer = setInterval(() => {
+                        progress += step;
+                        if (progress >= 100) { progress = 0; next(); }
+                        progressEl.style.width = Math.min(progress, 100) + '%';
+                    }, PROGRESS_TICK);
+                }
+
+                prevBtn.addEventListener('click', function(e) { e.stopPropagation(); prev(); });
+                nextBtn.addEventListener('click', function(e) { e.stopPropagation(); next(); });
+
+                wrapper.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); timer = null; });
+                wrapper.addEventListener('mouseleave', () => { resetTimer(); });
+
+                let touchStartX = 0;
+                wrapper.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+                wrapper.addEventListener('touchend', e => {
+                    const diff = e.changedTouches[0].screenX - touchStartX;
+                    if (Math.abs(diff) > 40) diff > 0 ? prev() : next();
+                });
+
+                render();
+                resetTimer();
+            });
+        })();
+
+        // ========== Background Music ==========
+        (function() {
+            const audio = document.getElementById('bgm');
+            const btn   = document.getElementById('musicBtn');
+            let playing = false;
+
+            function startMusic() {
+                if (playing) return;
+                audio.play().then(() => {
+                    playing = true;
+                    btn.classList.add('playing');
+                }).catch(() => {});
+            }
+
+            // 关掉欢迎弹窗后音乐响起
+            document.getElementById('btnEnterSite').addEventListener('click', function() {
+                document.getElementById('entryPopup').classList.remove('active');
+                startMusic();
+            });
+
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (playing) {
+                    audio.pause();
+                    btn.classList.remove('playing');
+                    playing = false;
+                } else {
+                    audio.play().then(() => {
+                        btn.classList.add('playing');
+                        playing = true;
+                    }).catch(() => {});
+                }
+            });
+
+        })();
+
+        // ========== Floating Particles (sparkles) ==========
+        (function() {
+            const style = document.createElement('style');
+            style.textContent = `
+                .sparkle {
+                    position: fixed;
+                    pointer-events: none;
+                    z-index: 0;
+                    width: 4px;
+                    height: 4px;
+                    background: #ff8da1;
+                    border-radius: 50%;
+                    animation: sparkle-float 4s ease-in-out infinite;
+                    opacity: 0;
+                }
+                @keyframes sparkle-float {
+                    0%, 100% { opacity: 0; transform: translateY(0) scale(0); }
+                    50%       { opacity: 0.7; transform: translateY(-60px) scale(1); }
+                }
+            `;
+            document.head.appendChild(style);
+
+            const body = document.body;
+            for (let i = 0; i < 20; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'sparkle';
+                dot.style.left   = Math.random() * 100 + '%';
+                dot.style.top    = Math.random() * 100 + '%';
+                dot.style.animationDelay  = (Math.random() * 6) + 's';
+                dot.style.animationDuration = (3 + Math.random() * 4) + 's';
+                dot.style.width  = dot.style.height = (2 + Math.random() * 4) + 'px';
+                body.appendChild(dot);
+            }
+        })();
+    </script>
+
+</body>
+</html>
